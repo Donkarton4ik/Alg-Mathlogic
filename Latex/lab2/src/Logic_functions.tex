@@ -1,0 +1,72 @@
+\vspace{8pt}
+{\Large \textbf{\subsection{Минимизация логических функций}}} \noindent\par
+
+Логический блок $F$ по входу $x$ и текущему коду $q$ вычисляет выходной вектор $y$ и код следующего состояния $Q=(Q_1,Q_2,Q_3,Q_4)$. Блок $F_i$ формирует импульсы $i_j=p\,y_j$, а блок $F_L$ вычисляет потенциальные микрокоманды по коду $q$.
+
+Для каждого разряда $Q$ и $y$ единичные и нулевые наборы определяются по таблице \ref{tab:transition}. В блоке $F_L$ наборы определяются по таблице \ref{tab:potential}. Коды состояний $1110$ и $1111$ недостижимы из $0000$, поэтому значения функций на этих кодах при минимизации считаются неопределенными. Единичные наборы объединяются с соседними единичными или неопределенными наборами по принципу карт Карно. Из полученных групп выбирается покрытие с наименьшим числом конъюнкций, при равенстве - с наименьшим числом вхождений переменных.
+
+Например, при $q=0000$ оба набора $x=01$ и $x=11$ дают $Q_1=1$. Они различаются только значением $x_1$, поэтому объединяются в конъюнкцию $x_2\bar q_1\bar q_2\bar q_3\bar q_4$. В формулах черта над переменной обозначает отрицание, произведение - конъюнкцию, знак $\vee$ - дизъюнкцию.
+
+Минимизированные функции следующего состояния имеют вид
+\[
+\begin{aligned}
+    Q_1={}&\bar x_2q_1q_3 \vee \bar x_2q_1\bar q_2q_4
+        \vee \bar x_2q_1q_2\bar q_4 \vee x_2\bar q_1\bar q_2\bar q_3\bar q_4\\
+        &{}\vee \bar x_1\bar x_2q_2q_3q_4 \vee x_1q_1\bar q_2q_4
+        \vee x_1x_2q_1\bar q_4,\\[3pt]
+    Q_2={}&\bar x_2\bar q_1q_2\bar q_4 \vee \bar x_2q_1\bar q_2\bar q_3\bar q_4
+        \vee \bar x_1\bar x_2\bar q_2q_3q_4\\
+        &{}\vee x_1q_2\bar q_4 \vee x_1\bar q_1\bar q_3\bar q_4
+        \vee x_1\bar q_1q_2,\\[3pt]
+    Q_3={}&\bar x_2q_1\bar q_2\bar q_3 \vee \bar x_1\bar x_2q_3\bar q_4
+        \vee \bar x_1\bar x_2\bar q_2\bar q_3q_4 \vee x_1\bar q_1q_3\\
+        &{}\vee x_1\bar x_2q_3q_4 \vee x_1\bar x_2\bar q_2\bar q_3\bar q_4
+        \vee x_1x_2q_3\bar q_4,\\[3pt]
+    Q_4={}&x_2\bar q_1\bar q_2\bar q_3\bar q_4 \vee \bar x_1\bar x_2\bar q_3\bar q_4
+        \vee \bar x_1\bar x_2\bar q_1\bar q_4 \vee \bar x_1\bar x_2q_1\bar q_2\bar q_3\\
+        &{}\vee x_1\bar q_2q_3q_4 \vee x_1\bar q_1\bar q_3q_4
+        \vee x_1\bar x_2q_1q_3 \vee x_1x_2q_3q_4 \vee x_1x_2\bar q_2q_4.
+\end{aligned}
+\]
+
+Логические функции выходного вектора для формирования импульсных микрокоманд равны
+\[
+\begin{aligned}
+    y_1 &= x_1\bar x_2\bar q_1\bar q_2\bar q_3q_4, &
+    y_2 &= x_1\bar x_2\bar q_1\bar q_2q_3\bar q_4,\\
+    y_3 &= x_1\bar x_2\bar q_1\bar q_2q_3q_4, &
+    y_4 &= x_1\bar x_2\bar q_1q_2\bar q_3\bar q_4,\\
+    y_5 &= \bar x_1\bar x_2\bar q_1q_2\bar q_3q_4, &
+    y_6 &= x_1\bar x_2\bar q_2\bar q_3\bar q_4 \vee x_1\bar x_2q_2q_3q_4,\\
+    y_7 &= \bar x_1\bar x_2q_2q_3\bar q_4 \vee \bar x_1\bar x_2q_1\bar q_2\bar q_3\bar q_4, &
+    y_8 &= \bar x_1x_2q_2q_3q_4,\\
+    y_9 &= \bar x_1\bar x_2q_1q_3\bar q_4 \vee x_1x_2q_1q_3\bar q_4, &
+    y_{10} &= x_1\bar x_2q_1q_3q_4,\\
+    y_{11} &= x_1\bar x_2q_1q_2\bar q_4, &
+    y_{12} &= x_1x_2q_1\bar q_2\bar q_3q_4,\\
+    y_{13} &= x_1x_2\bar q_1\bar q_2\bar q_3\bar q_4, &
+    y_{14} &= q_1q_2q_4,\\
+    y_{15} &= \bar x_1\bar x_2q_2q_3q_4. &&
+\end{aligned}
+\]
+
+Для потенциальных микрокоманд получены функции
+\[
+\begin{aligned}
+    L_T &= \bar q_4\vee \bar q_2\vee \bar q_1, &
+    L_W &= q_2q_3q_4,\\
+    D_W &= q_2q_3\vee q_1\bar q_2\bar q_3\bar q_4, &
+    D_A &= q_1\bar q_2q_4\vee q_1q_2\bar q_4,\\
+    D_R &= q_1q_3\bar q_4,
+\end{aligned}
+\]
+\[
+\begin{aligned}
+    L_1 &= \bar q_1\bar q_3\bar q_4 \vee q_1\bar q_3q_4 \vee q_1q_2,\\
+    L_2 &= \bar q_1\bar q_2\bar q_3\bar q_4 \vee \bar q_1\bar q_2q_3q_4
+        \vee q_1\bar q_3q_4 \vee q_1q_2,\\
+    L_3 &= \bar q_2\bar q_3\bar q_4 \vee q_2q_3 \vee \bar q_1q_3\bar q_4 \vee q_1q_4,\\
+    L_4 &= \bar q_2\bar q_3 \vee q_2q_3 \vee q_1q_4,\\
+    L_5 &= L_6 = \bar q_2\bar q_3\bar q_4 \vee q_2q_4 \vee q_2q_3 \vee q_1q_3\bar q_4.
+\end{aligned}
+\]

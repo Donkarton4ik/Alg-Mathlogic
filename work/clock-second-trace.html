@@ -1,0 +1,29 @@
+<div id="clock-second-trace">
+  <style>
+    #clock-second-trace .timing { width: 100%; margin-top: calc(var(--font-size-base) * .5); border-collapse: collapse; }
+    #clock-second-trace th { font-weight: 500; }
+    #clock-second-trace th:first-child { text-align: left; width: 30%; padding-inline-end: calc(var(--font-size-base) * .4); }
+    #clock-second-trace th, #clock-second-trace td { text-align: center; padding: calc(var(--font-size-base) * .32) 0; }
+    #clock-second-trace tbody tr { border-top: 1px solid var(--border); }
+    #clock-second-trace .event { background: var(--accent); color: var(--accent-foreground); }
+    #clock-second-trace .trace { --signal: var(--viz-series-1, var(--primary)); position: relative; }
+    #clock-second-trace .sec .trace { --signal: var(--viz-series-2, var(--foreground)); }
+    #clock-second-trace .trace::before { content: ""; position: absolute; inset-inline: 0; height: 2px; background: var(--signal); }
+    #clock-second-trace .high::before { top: 24%; }
+    #clock-second-trace .low::before { bottom: 24%; }
+    #clock-second-trace .edge::after { content: ""; position: absolute; inset-block: 24%; inset-inline-start: 0; width: 2px; background: var(--signal); }
+    #clock-second-trace .trace-text { opacity: 0; }
+  </style>
+  <h3>Граница секунды</h3>
+  <table class="timing tabular-nums" aria-label="Последние автотакты секунды. На автотакте 128 фронт CLK сбрасывает делитель с 63 на 0 и увеличивает показание секунд.">
+    <thead>
+      <tr><th scope="col">Автотакт</th><th scope="col">124</th><th scope="col">125</th><th scope="col">126</th><th scope="col">127</th><th scope="col" class="event">128</th><th scope="col">129</th></tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row"><code>CLK</code></th><td class="trace high"><span class="trace-text">1</span></td><td class="trace low edge"><span class="trace-text">0</span></td><td class="trace high edge"><span class="trace-text">1</span></td><td class="trace low edge"><span class="trace-text">0</span></td><td class="trace high edge event"><span class="trace-text">1</span></td><td class="trace low edge"><span class="trace-text">0</span></td></tr>
+      <tr><th scope="row">Делитель</th><td>62</td><td>62</td><td>63</td><td>63</td><td class="event">0</td><td>0</td></tr>
+      <tr class="sec"><th scope="row"><code>SEC</code></th><td class="trace low"><span class="trace-text">0</span></td><td class="trace low"><span class="trace-text">0</span></td><td class="trace high edge"><span class="trace-text">1</span></td><td class="trace high"><span class="trace-text">1</span></td><td class="trace low edge event"><span class="trace-text">0</span></td><td class="trace low"><span class="trace-text">0</span></td></tr>
+      <tr><th scope="row">Секунды</th><td>00</td><td>00</td><td>00</td><td>00</td><td class="event">01</td><td>01</td></tr>
+    </tbody>
+  </table>
+</div>
